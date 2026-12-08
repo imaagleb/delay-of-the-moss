@@ -41,9 +41,9 @@ IN ├─ dry ──────────────────────
   ```
   В текущем Faust используется `faust2juce`, а не отдельная команда `faust2vst3`.
 - Без установки: открой файл в **Faust Web IDE** (faustide.grame.fr) → Export → VST/AU/Web.
-- Собранный локально Windows x64 VST3: `digital/faust/dist/delay_of_the_moss.vst3`.
-  Бинарник не включён в Git: перед его распространением нужно решить вопрос лицензии JUCE.
-  Для установки локальной сборки скопируй пакет в системную папку VST3 и пересканируй плагины в DAW.
+- Готовый [VST3 для Windows x64](faust/dist/delay_of_the_moss.vst3) распространяется по AGPLv3.
+  Для установки скопируй пакет целиком в папку VST3 и пересканируй плагины в DAW.
+  [Исходники и сборка опубликованного пакета](faust/README.md).
 
 ## 3) Python офлайн‑рендерер (stdlib, без numpy)
 Файл: `digital/python/delay_of_the_moss.py`.
