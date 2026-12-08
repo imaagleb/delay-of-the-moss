@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "DelayMoss_Placeholders")(type "KiCad")(uri "${KIPRJMOD}/DelayMoss_Placeholders.pretty")(options "")(descr "Draft through-hole footprints for off-board pedal controls and jacks; verify exact hardware before production."))
+)

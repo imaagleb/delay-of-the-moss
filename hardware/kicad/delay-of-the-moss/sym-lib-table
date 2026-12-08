@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "delay-of-the-moss")(type "KiCad")(uri "${KIPRJMOD}/delay-of-the-moss.kicad_sym")(options "")(descr "Delay of the Moss project symbols"))
+)

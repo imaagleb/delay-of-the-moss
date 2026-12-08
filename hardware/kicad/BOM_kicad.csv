@@ -5,19 +5,19 @@
 "SW1","3PDT stomp","delay-of-the-moss:SW_3PDT_Stomp","true-bypass; кастомный символ/футпринт"
 "D1","1N5817","Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal","защита от переполюсовки"
 "D2","LED 3mm","LED_THT:LED_D5.0mm","индикатор байпаса"
-"U1","L78L05","Package_TO_SOT_THT:TO-92_Inline","5В для PT2399"
+"U1","L78L05ACZ","Package_TO_SOT_THT:TO-92_Inline","ST TO-92, 1=OUT 2=GND 3=IN"
 "U2","TL072","Package_DIP:DIP-8_W7.62mm","вход. буфер + микшер"
 "U3","PT2399","Package_DIP:DIP-16_W7.62mm","кастомный символ; пины по даташиту"
 "Q1","2N3904","Package_TO_SOT_THT:TO-92_Inline","Fuzz Face Q1 (E=1,B=2,C=3)"
 "Q2","2N3904","Package_TO_SOT_THT:TO-92_Inline","Fuzz Face Q2 (E=1,B=2,C=3)"
-"R1","100","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+"R1","10R","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","Фильтр 9VF перед U1"
 "R2","10k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
 "R3","10k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
 "R4","4.7k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
 "R5","1M","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
 "R6","1M","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
 "R7","1M","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
-"R8","100","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+"R8","0R","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","Перемычка питания PT2399"
 "R9","10k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
 "R10","2.2k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
 "R11","10k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
@@ -30,28 +30,39 @@
 "R18","22k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","mixer dry"
 "R19","22k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","mixer wet"
 "R20","22k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","mixer feedback"
+"R21","15k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","LPF1 feedback from pin 15"
+"R22","15k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","LPF1 input mix"
+"R23","100k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","delay input bias"
+"R24","10k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","LPF2 input from pin 13"
+"R25","15k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","LPF2 feedback from pin 14"
+"R26","15k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","LPF2 regeneration from pin 12"
+"R27","2.7k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","PT2399 output isolation"
 "C1","100uF/25V","Capacitor_THT:CP_Radial_D6.3mm_P2.50mm","bulk"
-"C2","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+"C2","330nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","Входной байпас U1"
 "C3","10uF","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","reg out"
 "C4","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
 "C5","10uF","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","vref 4.5V"
 "C6","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","input coupling"
 "C7","100pF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","RF filter"
-"C8","47uF","Capacitor_THT:CP_Radial_D6.3mm_P2.50mm","PT2399 supply"
+"C8","100uF","Capacitor_THT:CP_Radial_D6.3mm_P2.50mm","PT2399 supply; Ø6,3 мм, шаг 2,5 мм"
 "C9","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","PT2399 pin1 decouple"
-"C10","10uF","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","PT2399 REF"
+"C10","47uF","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","PT2399 REF; Ø5 мм, шаг 2 мм"
 "C11","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","PT2399 REF HF"
-"C12","1uF","Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm","delay in coupling"
-"C13","1nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","anti-alias"
-"C14","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","VCO"
+"C12","4.7uF","Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm","delay input coupling"
+"C13","5.6nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","LPF1 summing-node filter"
+"C14","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","PT2399 CC1 bypass"
 "C15","10uF","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","PT out coupling"
-"C16","1nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","feedback LPF"
+"C16","560pF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","LPF1 feedback capacitor"
 "C17","2.2uF","Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm","fuzz in"
 "C18","20uF","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","FF emitter bypass"
 "C19","0.1uF","Capacitor_THT:C_Rect_L7.0mm_W2.5mm_P5.00mm","fuzz out"
 "C20","10uF","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","output coupling"
-"C21","4.7nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","de-emphasis (PT LPF)"
-"C22","1nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","PT LPF (per datasheet)"
+"C21","5.6nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","LPF2 summing-node filter"
+"C22","560pF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","LPF2 feedback capacitor"
+"C23","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","PT2399 CC0 bypass"
+"C24","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","PT2399 OP1 compensation"
+"C25","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","PT2399 OP2 compensation"
+"C26","10nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","PT2399 output high-frequency filter"
 "RV1","50k LIN","delay-of-the-moss:Pot_Alpha_16mm","TIME"
 "RV2","50k","delay-of-the-moss:Pot_Alpha_16mm","FEEDBACK"
 "RV3","1k","delay-of-the-moss:Pot_Alpha_16mm","FUZZ"

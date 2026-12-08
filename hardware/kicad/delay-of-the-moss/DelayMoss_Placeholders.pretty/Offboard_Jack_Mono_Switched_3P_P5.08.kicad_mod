@@ -1,0 +1,58 @@
+(footprint "Offboard_Jack_Mono_Switched_3P_P5.08"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Draft off-board wiring pads for a panel-mounted 6.35 mm mono jack with tip normal; verify terminal order against the selected jack before fabrication.")
+  (tags "placeholder offboard jack 6.35mm THT")
+
+  (property "Reference" "REF**" (at 0 -1.27 0)
+    (layer "F.SilkS")
+    (uuid "db41a885-18fa-45b4-9785-1971a3b3ac93")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "Offboard_Jack_Mono_Switched_3P_P5.08" (at 0 1.27 0)
+    (layer "F.Fab")
+    (uuid "6f60decc-3259-4171-b101-e19bc57dd572")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "45d96e0e-8379-42da-963c-92ff4f8e9017")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -8 -3)
+    (end 8 3)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "f2456e1e-8244-4c84-98d0-ebd9e3c117a0")
+  )
+
+  (pad "S" thru_hole circle
+    (at -5.08 0)
+    (size 2 2)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "abb0b1d0-e0bc-459e-9075-c45d474a3ec0")
+  )
+
+  (pad "T" thru_hole circle
+    (at 0 0)
+    (size 2 2)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "25c641ec-2169-4882-8218-64acbac80f8e")
+  )
+
+  (pad "TN" thru_hole circle
+    (at 5.08 0)
+    (size 2 2)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "12332b24-3d24-4eba-8249-d50b445b1949")
+  )
+
+)

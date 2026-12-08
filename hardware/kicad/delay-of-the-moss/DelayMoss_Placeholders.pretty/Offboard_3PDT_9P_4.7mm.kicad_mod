@@ -1,0 +1,106 @@
+(footprint "Offboard_3PDT_9P_4.7mm"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Draft 3x3 through-hole 3PDT stomp-switch terminal pattern; verify the selected switch pin pitch and numbering before fabrication.")
+  (tags "placeholder offboard 3PDT stomp switch THT")
+
+  (property "Reference" "REF**" (at 0 -1.27 0)
+    (layer "F.SilkS")
+    (uuid "4f5e8869-696a-4aff-99e8-a3b22c836951")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "Offboard_3PDT_9P_4.7mm" (at 0 1.27 0)
+    (layer "F.Fab")
+    (uuid "133e61a4-1fc7-4334-932e-b734fddc87d4")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "3de8a3b4-92f8-4e11-80ab-29b0c9c78d04")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -7.5 -7.5)
+    (end 7.5 7.5)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "e13ba4ff-470f-4677-8924-2eae5f565250")
+  )
+
+  (pad "1" thru_hole circle
+    (at -4.7 -4.7)
+    (size 2.2 2.2)
+    (drill 1.1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "f8f2d706-f94b-4c80-ba18-448009546f5a")
+  )
+
+  (pad "2" thru_hole circle
+    (at 0 -4.7)
+    (size 2.2 2.2)
+    (drill 1.1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "ab62524f-2943-4b25-af74-f947d12d8e4f")
+  )
+
+  (pad "3" thru_hole circle
+    (at 4.7 -4.7)
+    (size 2.2 2.2)
+    (drill 1.1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "d39ede81-85e7-499c-9538-5c5756a89ff6")
+  )
+
+  (pad "4" thru_hole circle
+    (at -4.7 0)
+    (size 2.2 2.2)
+    (drill 1.1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "678d0a3b-ef69-4956-8b96-4223c4537dee")
+  )
+
+  (pad "5" thru_hole circle
+    (at 0 0)
+    (size 2.2 2.2)
+    (drill 1.1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "1b369560-7264-4789-a57f-a8b12d9a0e65")
+  )
+
+  (pad "6" thru_hole circle
+    (at 4.7 0)
+    (size 2.2 2.2)
+    (drill 1.1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "b698e791-5a57-4948-884b-c95a8714c22c")
+  )
+
+  (pad "7" thru_hole circle
+    (at -4.7 4.7)
+    (size 2.2 2.2)
+    (drill 1.1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "665d9cca-a1de-4d28-a23f-1877504e37c0")
+  )
+
+  (pad "8" thru_hole circle
+    (at 0 4.7)
+    (size 2.2 2.2)
+    (drill 1.1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "780fbab5-2c8c-45f5-be0c-9db03a6a827b")
+  )
+
+  (pad "9" thru_hole circle
+    (at 4.7 4.7)
+    (size 2.2 2.2)
+    (drill 1.1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "10ab8a48-980d-4aef-83f9-ce585055099a")
+  )
+
+)
