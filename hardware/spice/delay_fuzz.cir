@@ -1,0 +1,106 @@
+* ============================================================
+*  delay-of-the-moss : Delay + Fuzz (SPICE, ngspice)
+*  PT2399 = идеальная линия задержки (T-element), остальное - реально
+*  Узлы: VPP=+9V  V9F=+9V(filt)  VDD=+5V  VR45=4.5V  VR25=2.5V  0=GND
+*  Запуск:  ngspice -b delay_fuzz.cir -o out.log
+* ============================================================
+.title delay-of-the-moss spice
+
+.param RV2=50k RV3=1k RV4=100k RV5=100k
+
+* ---- Питание (идеальные источники) ----
+V9   VPP 0 DC 9
+R1   VPP V9F 100
+C2   V9F 0 100n
+V5   VDD 0 DC 5
+V45  VR45 0 DC 4.5
+V25  VR25 0 DC 2.5
+
+* ---- Вход ----
+Vin  IN 0 DC 0 AC 1 SIN(0 0.2 300)
+R5   IN 0 1Meg
+C6   IN B1 100n
+R6   B1 VR45 1Meg
+C7   B1 0 100p
+XU2A B1 BUF BUF V9F 0 OPAMP
+
+* ---- Вход задержки (прямой + обратная связь) ----
+R12  BUF DLY_IN 10k
+C16  DLY_IN 0 1n
+R11  FBN DLY_IN 10k
+RV2p PT_OUT FBN {RV2}
+C12  DLY_IN AIN 1u
+R9   AIN VR25 10k
+C13  AIN 0 1n
+
+* ---- PT2399 (идеальная задержка) ----
+XU3  AIN PT_OUT 0 PT2399_IDEAL
+
+* ---- Связь выхода задержки с фуззом ----
+C15  PT_OUT FZ_PRE 10u
+R13  FZ_PRE 0 100k
+C17  FZ_PRE Q1B 2.2u
+* ---- Fuzz Face (Q1,Q2 = 2N3904) ----
+Q1   Q1C Q1B 0  Q2N3904
+R14  V9F Q1C 33k
+Q2   Q2C Q1C Q2E Q2N3904
+R15  V9F Q2C 470
+R16  Q2E 0 8.2k
+R17  Q2E Q1B 100k
+RV3x Q2E QEB {RV3}
+C18  QEB 0 20u
+C19  Q2C WET 0.1u
+
+* ---- Микшер Dry/Wet (U2B, инвертирующий сумматор) ----
+RV4a WET MIXWET {RV4}
+RV4b MIXWET VR45 {RV4}
+R19  MIXWET SUM 22k
+R18  BUF SUM 22k
+R20  MIXOUT SUM 22k
+XU2B VR45 SUM MIXOUT V9F 0 OPAMP
+
+* ---- Выход ----
+C20  MIXOUT VOLT 10u
+RV5a VOLT OUT {RV5}
+RV5b OUT 0 {RV5}
+R7   OUT 0 1Meg
+Rload OUT 0 100k
+
+* ============================================================
+*  ПОДСХЕМЫ
+* ============================================================
+* ОУ: 1-полюсный макромодель (GBW ~1MHz). Пины: in+ in- out v+ v-
+.subckt OPAMP inp inn out vcc vee
+Rin  inp inn 1G
+Eg   m  vee inp inn 100k
+Rp   m  p 1k
+Cp   p  vee 15.9u
+Eb   o  vee p vee 1
+Ro   o  out 75
+Rl   out vee 1Meg
+.ends OPAMP
+
+* PT2399: идеальная задержка. Пины: ain aout gnd
+.subckt PT2399_IDEAL ain aout gnd params: TDELAY=200m
+Rs   ain n1 1k
+T1   n1 gnd n2 gnd Z0=1k TD={TDELAY}
+Rt   n2 gnd 1k
+Eo   aout gnd n2 gnd 2
+.ends PT2399_IDEAL
+
+* ---- Модель 2N3904 ----
+.model Q2N3904 NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259
++ ISE=6.734f IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1
++ CJC=3.638p MJC=.3085 VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75
++ TR=239.5n TF=301.2p ITF=.4 VTF=4 XTF=2 RB=10)
+
+* ============================================================
+*  АНАЛИЗЫ (можно включать/выключать строки)
+* ============================================================
+.op
+.tran 0.05m 1200m 400m
+.ac dec 40 10 20000
+
+.print tran v(IN) v(BUF) v(PT_OUT) v(WET) v(OUT)
+.print ac vdb(OUT) vdb(PT_OUT)
+.end

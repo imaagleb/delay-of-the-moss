@@ -1,0 +1,61 @@
+Section,Ref,Value,Part/Type,Qty,Notes
+Enclosure,BOX,Hammond 1590B,Enclosure,1,"112x60x31mm die-cast aluminium"
+Mechanical,SW1,3PDT,Footswitch,1,true-bypass latching
+Mechanical,J1,"DC jack 2.1mm",Power jack,1,"center-negative, 9V"
+Mechanical,J2,6.35mm mono,Input jack,1,"or stereo for battery switching"
+Mechanical,J3,6.35mm mono,Output jack,1,
+Mechanical,LED1,3mm LED,Indicator,1,bypass status
+Power,D1,1N5817,Schottky diode,1,reverse-polarity protection
+Power,C_bulk,"100uF/25V",Electrolytic,1,bulk reservoir
+Power,R_filt,100R,Resistor 1/4W,1,main RC filter
+Power,C1,"100nF",Film/ceramic,1,main RC filter
+Power,U_reg,L78L05,Regulator TO-92,1,5V for PT2399
+Power,C_reg_in,"100nF",Ceramic,1,regulator input
+Power,C_reg_out,"10uF",Electrolytic,1,regulator output
+Power,C_reg_out2,"100nF",Ceramic,1,regulator output HF
+Power,Vref_R1,10k,Resistor 1/4W,1,virtual ground divider
+Power,Vref_R2,10k,Resistor 1/4W,1,virtual ground divider
+Power,C_vref,"10uF",Electrolytic,1,virtual ground decoupling
+Power,R_LED,4.7k,Resistor 1/4W,1,LED series
+Power,R_pd_in,1M,Resistor 1/4W,1,anti-pop input
+Power,R_pd_out,1M,Resistor 1/4W,1,anti-pop output
+Input,U1,TL072,Dual op-amp DIP-8,1,"(or NE5532 / MCP6002)"
+Input,R_in,1M,Resistor 1/4W,1,input impedance
+Input,C_in,"100nF",Film,1,input coupling
+Input,C_rf,100pF,Ceramic,1,RF filter
+Delay,U2,PT2399,Echo IC DIP-16,1,delay core
+Delay,R_pwr,100R,Resistor 1/4W,1,PT2399 supply decoupling
+Delay,C_pwr1,"47uF",Electrolytic,1,PT2399 supply decoupling
+Delay,C_pwr2,"100nF",Ceramic,1,PT2399 pin1 decoupling (place close)
+Delay,C_ref,"10uF",Electrolytic,1,PT2399 REF pin
+Delay,C_ref2,"100nF",Ceramic,1,PT2399 REF pin HF
+Delay,R_in_ai,10k,Resistor 1/4W,1,anti-aliasing input
+Delay,C_in_ai,"1uF",Film,1,anti-aliasing input coupling
+Delay,C_aa,"1nF",Film,1,anti-aliasing to GND
+Delay,R_time_min,2.2k,Resistor 1/4W,1,min delay protection in series with TIME
+Delay,C_vco,"100nF",Ceramic,1,PT2399 VCO pin
+Delay,R_lpf1,10k,Resistor 1/4W,2,output LPF
+Delay,C_lpf1,"1nF",Film,2,output LPF
+Delay,C_deemph,"4.7nF",Film,1,de-emphasis
+Delay,R_fb,10k,Resistor 1/4W,1,feedback series
+Delay,C_fb,"1nF",Film,1,feedback LPF
+Fuzz,Q1,2N3904,NPN transistor,1,"Fuzz Face (or 2N5088/BC108)"
+Fuzz,Q2,2N3904,NPN transistor,1,"Fuzz Face"
+Fuzz,Rc1,33k,Resistor 1/4W,1,Fuzz Face Q1 collector
+Fuzz,Rc2,"8.2k",Resistor 1/4W,1,Fuzz Face Q2 collector
+Fuzz,Rc2b,470R,Resistor 1/4W,1,Fuzz Face
+Fuzz,Rfb,100k,Resistor 1/4W,1,Fuzz Face feedback
+Fuzz,C_in_fz,"2.2uF",Film,1,Fuzz Face input
+Fuzz,C_out_fz,"0.1uF",Film,1,Fuzz Face output
+Fuzz,C_emit,"20uF",Electrolytic,1,Fuzz Face emitter bypass
+Fuzz,R_atten,100k,Resistor 1/4W,1,attenuate PT2399 out into fuzz
+Mixer,R_dry,22k,Resistor 1/4W,1,dry sum resistor
+Mixer,R_wet,22k,Resistor 1/4W,1,wet sum resistor
+Mixer,R_fb_sum,22k,Resistor 1/4W,1,summing amp feedback
+Output,C_out,"1uF",Film,1,output coupling
+Output,R_out_bleed,100k,Resistor 1/4W,1,output bleed/anti-pop
+Control,RV_TIME,"B50K",Pot 16mm,1,delay time (linear)
+Control,RV_FEEDBACK,"A50K",Pot 16mm,1,repeats
+Control,RV_FUZZ,"A1K",Pot 16mm,1,fuzz gain (Fuzz Face)
+Control,RV_MIX,"B100K",Pot 16mm,1,dry/wet of fuzzed repeats
+Control,RV_LEVEL,"A100K",Pot 16mm,1,output level

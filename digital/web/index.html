@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>delay-of-the-moss — digital prototype</title>
+<style>
+  :root { --bg:#14181c; --panel:#1d242b; --fg:#e7edf3; --accent:#7ec26a; --muted:#8aa0b0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:18px 20px; background:var(--panel); border-bottom:1px solid #2b3540; }
+  h1 { margin:0; font-size:18px; letter-spacing:.4px; }
+  h1 span { color:var(--accent); }
+  .sub { color:var(--muted); font-size:12px; margin-top:4px; }
+  main { max-width:760px; margin:0 auto; padding:20px; }
+  .knobs { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin:18px 0; }
+  .knob { background:var(--panel); border:1px solid #2b3540; border-radius:12px; padding:12px; text-align:center; }
+  .knob label { display:block; font-size:12px; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.6px; }
+  .knob .val { font-variant-numeric:tabular-nums; font-weight:600; color:var(--accent); margin-top:6px; font-size:13px; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0; }
+  button, .file { background:#243039; color:var(--fg); border:1px solid #33414d; border-radius:9px; padding:9px 13px; font-size:13px; cursor:pointer; }
+  button:hover, .file:hover { border-color:var(--accent); }
+  button.on { background:var(--accent); color:#10240b; border-color:var(--accent); font-weight:700; }
+  input[type=file] { display:none; }
+  #status { color:var(--muted); font-size:13px; margin-top:14px; }
+  a#dl { display:none; color:var(--accent); margin-left:8px; }
+  .hint { color:var(--muted); font-size:11px; margin-top:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>delay<span>-of-the-</span>moss — <span>digital prototype</span></h1>
+  <div class="sub">Fuzz только на повторах задержки · MIX подмешивает фузз-повторы к чистому сигналу</div>
+</header>
+<main>
+  <div class="knobs">
+    <div class="knob"><label>TIME</label><input id="sTime" type="range" min="0" max="1" step="0.001" value="0.47"><div class="val" id="timeL">—</div></div>
+    <div class="knob"><label>FEEDBACK</label><input id="sFb" type="range" min="0" max="1" step="0.001" value="0.44"><div class="val" id="fbL">—</div></div>
+    <div class="knob"><label>FUZZ</label><input id="sFuzz" type="range" min="0" max="1" step="0.001" value="0.5"><div class="val" id="fuzzL">—</div></div>
+    <div class="knob"><label>MIX</label><input id="sMix" type="range" min="0" max="1" step="0.001" value="0.5"><div class="val" id="mixL">—</div></div>
+    <div class="knob"><label>LEVEL</label><input id="sLevel" type="range" min="0" max="1" step="0.001" value="0.8"><div class="val" id="levelL">—</div></div>
+  </div>
+
+  <div class="row">
+    <button id="btnDemo">▶ Demo loop</button>
+    <label class="file" for="fileIn">Загрузить WAV/MP3</label>
+    <input id="fileIn" type="file" accept="audio/*">
+    <button id="btnMic">🎤 Микрофон / гитара</button>
+    <button id="btnStop">■ Стоп</button>
+    <button id="btnBypass">Bypass</button>
+    <button id="btnRec">● Запись</button>
+    <a id="dl" href="#">Скачать</a>
+  </div>
+  <div id="status">Нажмите «Demo loop» для запуска.</div>
+  <div class="hint">Микрофон требует localhost/https: запустите в этой папке <code>python -m http.server</code> и откройте http://localhost:8000</div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
