@@ -2,6 +2,8 @@
 
 Готовая сборка для Windows x64 находится в [`dist/delay_of_the_moss.vst3`](dist/delay_of_the_moss.vst3). Для установки скопируйте папку пакета целиком в `C:\Program Files\Common Files\VST3` или добавьте каталог `dist` в пользовательские папки VST3 в DAW.
 
+Плагин использует библиотеки MSVC v14. Если их ещё нет на компьютере, установите [Microsoft Visual C++ Redistributable x64](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/#visual-c-v14-redistributable) и пересканируйте плагины в DAW.
+
 ## Исходники и сборка
 
 - [`delay_of_the_moss.dsp`](delay_of_the_moss.dsp) — редактируемый исходник обработки сигнала.

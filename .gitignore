@@ -1,0 +1,3 @@
+# KiCad stores editor preferences and session locks on each computer.
+*.kicad_prl
+*.kicad_*.lck
